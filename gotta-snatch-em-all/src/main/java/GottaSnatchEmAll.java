@@ -4,36 +4,42 @@ import java.util.Set;
 
 class RebuildGottaSnatchEmAll {
 
-    static Set<String> newCollection(List<String> cards) {
-        return new HashSet<>(cards);
+  Set<String> collection = new HashSet<>();
+
+  RebuildGottaSnatchEmAll(Set<String> collection) {
+    this.collection = Set.copyOf(collection);
+  }
+
+  static Set<String> newCollection(List<String> cards) {
+    return new HashSet<>(Set.copyOf(cards));
+  }
+
+  public static void addCard(String card, Set<String> collection) {
+    collection.add(card);
+  }
+
+  public static boolean canTrade(Set<String> myCollection, Set<String> friendsCollection) {
+    return (!myCollection.containsAll(friendsCollection)
+        && !friendsCollection.containsAll(myCollection));
+  }
+
+  public static Set<String> commonCards(List<Set<String>> listWithSets) {
+    Set<String> cards = new HashSet<>(listWithSets.getFirst());
+
+    for (Set<String> commonSet : listWithSets) {
+      cards.retainAll(listWithSets);
     }
 
-    static boolean addCard(String card, Set<String> collection) {
-        return collection.add(card);
-    }
+    return cards;
+  }
 
-    static boolean canTrade(Set<String> myCollection, Set<String> theirCollection) {
-        return (!myCollection.containsAll(theirCollection) && !theirCollection.containsAll(myCollection));
-    }
+  public static Set<String> allCards (List<Set<String>> collection) {
+      Set<String> cards = new HashSet<>(collection.getFirst());
 
-    static Set<String> commonCards(List<Set<String>> collections) {
-        Set<String> commonCardsSet = new HashSet<>(collections.getFirst());
-        for(Set<String> collection : collections) {
-            commonCardsSet.retainAll(collection);
-        }
-        return commonCardsSet;
-    }
+      for(Set<String> tempCollection : collection) {
+          cards.addAll(tempCollection);
+      }
 
-    static Set<String> allCards(List<Set<String>> collections) {
-        Set<String> allCardsSet = new HashSet<>(collections.getFirst());
-        for(Set<String> collection : collections) {
-            allCardsSet.addAll(collection);
-        }
-        return allCardsSet;
-    }
-
-//    mentor feedback
-//    return collections.stream()
-//            .flatMap(Set::stream)
-//        .collect(Collectors.toSet());
+      return cards;
+  }
 }
