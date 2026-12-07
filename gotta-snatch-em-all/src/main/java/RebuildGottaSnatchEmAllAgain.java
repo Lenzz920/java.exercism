@@ -37,7 +37,7 @@ public class RebuildGottaSnatchEmAllAgain {
 
   public static Set<String> allCards(List<Set<String>> collections) {
     return collections.stream()
-        .flatMap(a -> a.stream())
+        .flatMap(Collection::stream)
             .collect(Collectors.toSet());
   }
 }

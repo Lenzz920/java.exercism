@@ -1,13 +1,9 @@
-import java.nio.charset.StandardCharsets;
-
 public class LogLine {
 
-  private final String logLine;
   private final String level;
   private final String message;
 
   public LogLine(String logLine) {
-    this.logLine = logLine;
     this.level = getLevel(logLine);
     this.message = getMessage(logLine);
   }
