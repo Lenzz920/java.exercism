@@ -42,6 +42,8 @@ public class AppointmentSchedulerTest {
     assertThrows(DateTimeParseException.class, () -> scheduler.schedule(description));
   }
 
+
+
   @Test
   @Tag("task:2")
   @DisplayName("Appointment from one year ago has passed")
