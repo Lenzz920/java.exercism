@@ -5,6 +5,8 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.Month;
 import java.time.format.DateTimeParseException;
+
+import jdk.jfr.Description;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Tag;
 import org.junit.jupiter.api.Test;
@@ -42,6 +44,28 @@ public class AppointmentSchedulerTest {
     assertThrows(DateTimeParseException.class, () -> scheduler.schedule(description));
   }
 
+  @ParameterizedTest(name = "invalid separator: {0}")
+  @ValueSource(
+          strings = {
+                  "07.07.2020 13:00:00",
+                  "07-07-2020 13:00:00",
+                  "07/07/2020 13.00.00",
+                  "07/07/2020 13-00-00",
+                  "07072020130000"
+          }
+  )
+  @Tag("task1:additional")
+  @DisplayName("Scheduling a date with invalid separators")
+  public void testScheduleWithInvalidSeparators(String description) {
+    assertThrows(DateTimeParseException.class, () -> scheduler.schedule(description));
+  }
+
+  @Test
+  @Tag("task1:additional")
+  @DisplayName("empty text")
+  public void testScheduleWithEmptyText() {
+    assertThrows(DateTimeParseException.class, () -> scheduler.schedule(""));
+  }
 
 
   @Test
