@@ -1,32 +1,28 @@
-import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 class NucleotideCounter {
 
-  private final List<Character> characters = new ArrayList<>();
+  private static final Map<Character, Integer> NUCLEOTIDES =
+      Map.of(
+          'A', 0,
+          'C', 0,
+          'G', 0,
+          'T', 0);
+  private final Map<Character, Integer> nucleotidesCounts;
 
   NucleotideCounter(String sequence) {
-    for (Character c : sequence.toCharArray()) {
-      if (!(c == 'A' || c == 'C' || c == 'G' || c == 'T')) {
+    Map<Character, Integer> nucleotideMap = new HashMap<>(NUCLEOTIDES);
+    for (Character nucleotide : sequence.toCharArray()) {
+      if (!NUCLEOTIDES.containsKey(nucleotide)) {
         throw new IllegalArgumentException("Character is not a Nucleotide");
       }
-      characters.add(c);
+      nucleotideMap.put(nucleotide, nucleotideMap.get(nucleotide) + 1);
     }
+    this.nucleotidesCounts = Map.copyOf(nucleotideMap);
   }
 
   Map<Character, Integer> nucleotideCounts() {
-    Map<Character, Integer> nucleotideMap =
-        new HashMap<>(
-            Map.of(
-                'A', 0,
-                'C', 0,
-                'G', 0,
-                'T', 0));
-
-    characters.forEach(x -> nucleotideMap.put(x, nucleotideMap.get(x) + 1));
-
-    return nucleotideMap;
+    return nucleotidesCounts;
   }
 }
