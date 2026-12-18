@@ -8,7 +8,7 @@ class AppointmentScheduler {
   private static final int START_AFTERNOON = 12;
   private static final int END_AFTERNOON = 18;
   private static final int ANNIVERSARY_DAY = 15;
-  private static final int ANNIVERSARY_MONTH = 9;
+  private static final Month ANNIVERSARY_MONTH = Month.SEPTEMBER;
 
   private static final DateTimeFormatter SCHEDULE_FORMAT = DateTimeFormatter
           .ofPattern("M/d/uuuu H:mm:ss").withResolverStyle(ResolverStyle.STRICT);
